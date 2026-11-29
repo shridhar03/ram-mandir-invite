@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Invitation</title>
+<meta name="theme-color" content="#7a1424">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Playfair+Display:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- 1. ENTRY -->
+<div id="entry">
+  <div class="entry-photo" id="entryPhoto"></div>
+  <div class="entry-text">
+    <p class="entry-om">॥ श्री राम ॥</p>
+    <h1><span data-f="groom"></span><em>weds</em><span data-f="bride"></span></h1>
+    <p class="entry-date" data-f="dateText"></p>
+    <div class="enter-wrap">
+      <span class="arrow l">›››</span>
+      <button id="enterBtn" type="button">Tap to Enter</button>
+      <span class="arrow r">‹‹‹</span>
+    </div>
+    <p class="entry-hint">best with sound on</p>
+  </div>
+</div>
+
+<button id="muteBtn" type="button" aria-label="Mute music" hidden>
+  <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="cross" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+<canvas id="petals"></canvas>
+<audio id="bgm" loop preload="auto"></audio>
+
+<main id="site">
+
+  <!-- 2. HERO -->
+  <section id="hero" class="scene">
+    <div class="sky"></div>
+    <div class="pic hero-sky keep" data-src="images/sky.jpg"></div>
+    <div class="sun"></div>
+    <div class="clouds" id="clouds"></div>
+    <div class="mountains" id="mountains"></div>
+    <div class="birds" id="birds"></div>
+    <div class="hero-names">
+      <p class="small-caps">Together with their families</p>
+      <h1><span class="nm" data-f="groom"></span><em>weds</em><span class="nm" data-f="bride"></span></h1>
+      <p class="hero-date" data-f="dateText"></p>
+    </div>
+    <div class="temple-wrap" id="heroTemple"></div>
+    <div class="hills" id="heroHills"></div>
+    <div class="toran-wrap" id="toran"></div>
+    <div class="bells l" id="bellsL"></div>
+    <div class="bells r" id="bellsR"></div>
+    <div class="scroll-cue">scroll<span></span></div>
+  </section>
+
+  <!-- 3. COUPLE AT THE TEMPLE -->
+  <section id="walk" class="scene">
+    <div id="walkWrap"></div>
+    <div class="pic" data-src="images/couple-walk.jpg"></div>
+    <div class="walk-caption keep">Two souls, one path</div>
+    <div id="palace" class="keep">
+      <div class="pic" data-src="images/palace.jpg"></div>
+      <div class="palace-arches" id="palaceArches"></div>
+      <div class="lanterns" id="lanterns"></div>
+      <div class="palace-floor"></div>
+      <p class="palace-welcome keep">Swagatam</p>
+    </div>
+    <div id="flash" class="keep"></div>
+  </section>
+
+  <!-- 4. INVITATION CARD -->
+  <section id="invite">
+    <div class="pic invite-bg keep" data-src="images/palace.jpg"></div>
+    <div class="lanterns side" id="lanternsSide"></div>
+    <div class="card-frame">
+      <div id="cardArch"></div>
+      <div class="card-body">
+        <div class="ganesh-wrap" id="ganesh"></div>
+        <p class="shloka rl">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+        <div class="mini-div rl"></div>
+        <p class="label rl">With the Heavenly Blessings From</p>
+        <div id="blessings"></div>
+        <p class="invite-text rl">With immense joy and happiness, the <span data-f="familyName"></span> Family invites you and your family to celebrate the wedding of their beloved son</p>
+        <h2 class="big-name rl" data-f="groom"></h2>
+        <div id="groomLineage"></div>
+        <p class="with rl">with</p>
+        <h2 class="big-name rl" data-f="bride"></h2>
+        <div id="brideLineage"></div>
+        <div class="mini-div rl"></div>
+        <p class="invite-date rl" data-f="dateText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PEACOCK GARDEN -->
+  <section id="garden" class="scene">
+    <div class="pic" data-src="images/peacock-garden.jpg"></div>
+    <div class="g-sky"></div>
+    <div class="g-far" id="gFar"></div>
+    <div class="g-bridge" id="gBridge"></div>
+    <div class="chhatri-l" id="chL"></div>
+    <div class="chhatri-r" id="chR"></div>
+    <div class="peacock-l" id="pkL"></div>
+    <div class="peacock-r" id="pkR"></div>
+    <div class="g-fol back" id="folBack"></div>
+    <div class="g-fol front" id="folFront"></div>
+  </section>
+
+  <!-- 6. JOURNEY OF CELEBRATION -->
+  <section id="events">
+    <div class="events-banner" style="background-image:url(images/temple-path.jpg)"></div>
+    <div class="steps" id="steps"></div>
+    <h2 class="sec-title rl">A Journey of Celebration</h2>
+    <p class="sec-sub rl">Mark your calendars, we can't wait to celebrate with you!</p>
+    <div class="event-grid" id="eventGrid"></div>
+  </section>
+
+  <!-- 7. MANDAP -->
+  <section id="mandap" class="scene">
+    <div id="mandapWrap"></div>
+    <div class="pic" data-src="images/mandap.jpg"></div>
+    <div class="mandap-title keep">
+      <p class="script">Meet the</p>
+      <h2>Bride &amp; Groom</h2>
+    </div>
+  </section>
+
+  <!-- 8. MEET THE BRIDE & GROOM -->
+  <section id="meet">
+    <div class="meet-grid">
+      <figure class="person rl"><div class="p-frame" id="groomPic"></div><figcaption><h3 data-f="groom"></h3><p data-f="groomAbout"></p></figcaption></figure>
+      <div class="meet-and rl">&amp;</div>
+      <figure class="person rl"><div class="p-frame" id="bridePic"></div><figcaption><h3 data-f="bride"></h3><p data-f="brideAbout"></p></figcaption></figure>
+    </div>
+    <div class="note-frame rl">
+      <div id="noteArch"></div>
+      <div class="note-body">
+        <svg viewBox="-40 -40 80 60" class="note-lotus" id="noteLotus"></svg>
+        <p data-f="message"></p>
+        <div class="mini-div sun"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GALLERY -->
+  <section id="gallery">
+    <h2 class="sec-title rl">Moments to Treasure</h2>
+    <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+    <div class="slider rl" id="slider"></div>
+  </section>
+
+  <!-- 10. VENUE & RSVP -->
+  <section id="venue">
+    <h2 class="sec-title rl">Looking forward to see you</h2>
+    <div class="venue-grid">
+      <div class="map-card rl">
+        <iframe id="mapFrame" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="venue-card rl">
+        <h3 data-f="venue.name"></h3>
+        <p data-f="venue.address"></p>
+        <a id="dirBtn" class="btn" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+    <div class="mini-div sun rl"></div>
+    <form id="rsvp" class="rsvp-card rl">
+      <h3>Kindly RSVP</h3>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Number of guests<input name="guests" type="number" min="1" max="20" value="2"></label>
+      <fieldset id="rsvpEvents"><legend>Will attend</legend></fieldset>
+      <label>Blessings for the couple<textarea name="note" rows="2"></textarea></label>
+      <button type="submit" class="btn green">Send RSVP on WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- 11. COUNTDOWN -->
+  <section id="countdown">
+    <div class="cd-text">
+      <div class="mini-div sun rl"></div>
+      <h2 class="sec-title rl">The Countdown<br>to forever begins</h2>
+      <p class="rl">Our families are excited that you are able to join us in celebrating what we hope will be one of the happiest days of our lives.</p>
+      <div class="timer rl" id="timer">
+        <div><b id="cdD">00</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div><div><b id="cdM">00</b><span>Minutes</span></div><div><b id="cdS">00</b><span>Seconds</span></div>
+      </div>
+    </div>
+    <div class="pond-scene" id="pond">
+      <div class="pic" data-src="images/lotus-pond.jpg"></div>
+      <div class="pond-temple" id="pondTemple"></div>
+      <div class="pond-chhatri" id="pondChhatri"></div>
+      <div class="pond-water"></div>
+      <div class="pond-elephant" id="pondEle"></div>
+      <svg class="pond-lotus" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax slice" id="pondLotus"></svg>
+      <div class="g-fol pond-fol l" id="pondFolL"></div>
+      <div class="g-fol pond-fol r" id="pondFolR"></div>
+    </div>
+    <footer>
+      <p class="script" data-f="closingNote"></p>
+      <p class="jsr">॥ जय श्री राम ॥</p>
+      <p class="credit">Ram Mandir photo: <a href="https://commons.wikimedia.org/wiki/File:Shri_Ram_Janambhoomi_Mandir,_Ayodhya_Dham.jpg" target="_blank" rel="noopener">Prime Minister's Office, Government of India</a>, <a href="https://data.gov.in/government-open-data-license-india" target="_blank" rel="noopener">GODL-India</a>, via Wikimedia Commons. Painted scenes are AI-generated for this invite.</p>
+    </footer>
+  </section>
+</main>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
