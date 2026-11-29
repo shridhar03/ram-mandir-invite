@@ -256,6 +256,6 @@
       }
     });
     gsap.to('.hero-names .small-caps, .hero-names .nm, .hero-names em, .hero-names .hero-date', { opacity: 1, y: 0, duration: 1.4, stagger: 0.22, ease: 'power3.out', delay: 0.7 });
-    runPetals = true; requestAnimationFrame(drawPetals);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { runPetals = true; requestAnimationFrame(drawPetals); }
   });
 })();
